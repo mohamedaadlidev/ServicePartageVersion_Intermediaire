@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Mes documents{% endblock %}
+{% block content %}<div class="pagehead"><div><span class="eyebrow">Espace documentaire</span><h1>Mes fichiers</h1><p class="muted">Documents que tu possèdes et documents partagés avec toi.</p></div>
+<a class="btn btn-primary" href="{{ url_for('upload') }}">+ Nouveau fichier</a></div>
+<div class="panel"><form class="searchbar" method="get" action="{{ url_for('files') }}"><input name="q" placeholder="Rechercher un document…" value="{{ q }}"><button class="btn btn-outline">Rechercher</button></form>
+<div class="table-scroll"><table><thead><tr><th>Document</th><th>Propriétaire</th><th>Taille</th><th>Déposé</th><th></th></tr></thead><tbody>
+{% for doc in documents %}<tr><td><span class="fileicon">▤</span> {% if mode=='vulnerable' %}{{ doc['name']|safe }}{% else %}{{ doc['name'] }}{% endif %}</td><td>{{ doc['owner_name'] }}</td><td>{{ '%.1f'|format(doc['size']/1024) }} Ko</td><td>{{ doc['created_at'] }}</td><td><a class="tablelink" href="{{ url_for('document_detail', file_id=doc['id']) }}">Ouvrir →</a></td></tr>
+{% else %}<tr><td colspan="5" class="empty">Aucun document trouvé. Dépose un fichier ou demande un partage.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Certificats{% endblock %}
+{% block content %}<div class="pagehead"><div><span class="eyebrow">Infrastructure à clés publiques</span><h1>Certificats X.509</h1><p class="muted">Certificats des utilisateurs délivrés par l'autorité de certification locale.</p></div></div>
+<div class="panel table-scroll"><table><thead><tr><th>Utilisateur</th><th>État</th><th>Fin de validité</th><th>N° de série</th></tr></thead><tbody>
+{% for c in certs %}<tr><td>{{ c.username }}</td><td><span class="pill {{ 'ok' if c.status=='Valide' else 'bad' }}">{{ c.status }}</span></td><td>{{ c.expiry }}</td><td><code class="shortcode">{{ c.serial[:26] }}…</code></td></tr>{% endfor %}
+</tbody></table></div><p class="muted small">Le certificat racine de laboratoire est dans <code>instance/&lt;mode&gt;/pki/ca/</code>. Les clés privées ne sont pas exposées par l'interface.</p>{% endblock %}

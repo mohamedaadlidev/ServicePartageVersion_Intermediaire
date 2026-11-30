@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Vérifier{% endblock %}
+{% block content %}<div class="pagehead"><div><a class="backlink" href="{{ url_for('document_detail', file_id=doc['id']) }}">← Retour au document</a><span class="eyebrow">Contrôle manuel</span><h1>Vérifier un fichier local</h1>
+<p class="muted">Compare un fichier de ton ordinateur à la référence du document signé.</p></div></div>
+<div class="panel narrow"><h2>{{ doc['name'] }}</h2>
+{% if result %}<div class="alert {{ result[0] }}">{{ result[1] }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Fichier à contrôler<input type="file" name="file" required></label><button class="btn btn-primary">Comparer SHA-256 et vérifier la signature</button></form>
+<p class="small muted">Démo : vérifie le document téléchargé, puis modifie un caractère et relance la vérification.</p></div>{% endblock %}

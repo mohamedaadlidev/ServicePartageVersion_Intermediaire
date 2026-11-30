@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Connexion{% endblock %}
+{% block content %}<div class="auth-layout"><div class="panel auth-panel"><span class="eyebrow">Accès aux documents</span><h1>Connexion</h1>
+<p class="muted">Connecte-toi à ton espace local ServicePartage.</p>
+<form method="post" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Identifiant<input name="username" required autocomplete="username" placeholder="alice"></label>
+<label>Mot de passe<input type="password" name="password" required autocomplete="current-password" placeholder="••••••••••"></label>
+<button class="btn btn-primary" type="submit">Se connecter</button></form>
+<p class="small muted">Pas de compte ? <a href="{{ url_for('register') }}">S'inscrire</a></p></div>
+<aside class="info-block"><h3>Protection de connexion</h3>
+{% if mode=='secure' %}<p>Les mots de passe sont hachés avec Argon2id. Après cinq échecs, le compte reste verrouillé 120 secondes. Les sessions utilisent un cookie protégé.</p>
+{% else %}<p>Cette variante comporte volontairement des défauts : mots de passe en clair et absence de limitation des tentatives. Elle sert uniquement à la démonstration.</p>{% endif %}
+<a href="{{ url_for('monitor') }}" class="text-link">Voir les tentatives en direct →</a></aside></div>{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ServicePartage{% endblock %} · Sécurité Informatique</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="{{ url_for('index') }}" class="brand"><span class="brand-icon">◆</span><span>Service<span class="brand-light">Partage</span></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="{{ url_for('index') }}">Accueil</a>
+        {% if me %}
+          <a href="{{ url_for('files') }}">Mes fichiers</a>
+          <a href="{{ url_for('upload') }}">Déposer</a>
+          <a href="{{ url_for('certificates') }}">Certificats</a>
+          <a href="{{ url_for('audit_page') }}">Mon audit</a>
+        {% endif %}
+        <a href="{{ url_for('monitor') }}">Surveillance</a>
+      </nav>
+      <div class="account">
+        {% if me %}<span class="hello">{{ me['username'] }}</span>
+          <form method="post" action="{{ url_for('logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-small btn-muted">Déconnexion</button></form>
+        {% else %}<a class="btn btn-small btn-muted" href="{{ url_for('login') }}">Connexion</a>
+          <a class="btn btn-small btn-primary" href="{{ url_for('register') }}">S'inscrire</a>{% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="wrap main">
+    <div class="labstrip"><span class="statusdot {{ mode }}"></span>
+      {% if mode=='vulnerable' %}<strong>LABORATOIRE VULNÉRABLE</strong> · Données fictives · Localhost uniquement
+      {% else %}<strong>VERSION SÉCURISÉE</strong> · HTTPS local · Données fictives{% endif %}
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot"><div class="wrap"><span>ServicePartage · Projet universitaire de Sécurité Informatique</span><span>Python Flask · AES-GCM · SHA-256 · RSA-PSS · X.509</span></div></footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

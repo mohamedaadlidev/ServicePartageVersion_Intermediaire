@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}Surveillance sécurité{% endblock %}
+{% block content %}<div class="pagehead"><div><span class="eyebrow">Console de démonstration locale</span><h1>Surveillance en direct</h1>
+<p class="muted">Chaque action affichée provient réellement du serveur Flask et de son journal SQLite.</p></div>
+<div class="livepill"><span class="pulsedot"></span> Actualisation automatique</div></div>
+<div class="monitor-grid"><div class="metric"><span>Échecs de connexion</span><strong id="count-fails">0</strong><small>Connexions rejetées</small></div>
+<div class="metric"><span>Verrouillages</span><strong id="count-locks">0</strong><small>Protection anti-force brute</small></div>
+<div class="metric"><span>Connexions acceptées</span><strong id="count-success">0</strong><small>Authentification réussie</small></div>
+<div class="metric"><span>Accès refusés</span><strong id="count-denied">0</strong><small>Contrôle IDOR</small></div></div>
+<div class="two-col monitor-columns"><div class="panel"><h2>Simulation automatique : 6 tentatives</h2><p class="muted small">Le navigateur envoie cinq POST /login incorrects, puis un POST correct, sur un compte fictif.</p>
+<div class="form compact"><label>Utilisateur de test<input id="demo-username" placeholder="alice" autocomplete="off"></label>
+<label>Mot de passe CORRECT du compte fictif<input id="demo-password" type="password" placeholder="Mot de passe de test" autocomplete="off"></label>
+<div class="actions"><button id="demo-start" class="btn btn-primary" type="button">▶ Démarrer le test réel</button><button id="demo-reset" class="btn btn-outline" type="button">Effacer l'affichage</button></div></div>
+<p class="small muted">Seulement 6 tentatives par clic ; aucun système tiers n'est ciblé. En mode sécurisé, le compteur est de 5 échecs pour 120 s.</p>
+<div id="demo-progress" class="demo-progress" aria-live="polite">Prêt pour le test.</div>
+<h3>État des comptes</h3><div id="accounts" class="account-list muted small">Chargement…</div></div>
+<div class="panel"><div class="head-between"><h2>Journal des requêtes</h2><span class="pill">Live</span></div><p class="muted small">Les requêtes envoyées par un script externe apparaissent aussi ici.</p>
+<div id="events" class="events" aria-live="polite"><p class="muted">Chargement…</p></div></div></div>
+<div class="tip"><strong>Important :</strong> cette console d'observation est réservée au laboratoire sur <code>127.0.0.1</code>. Pour le rapport, capture la comparaison entre les deux modes et les réponses 401 / 429 / 200.</div>
+{% endblock %}
+{% block scripts %}<div id="monitor-config" hidden data-csrf="{{ csrf_token() }}" data-mode="{{ mode }}"></div>
+<script src="{{ url_for('static', filename='monitor.js') }}" defer></script>{% endblock %}

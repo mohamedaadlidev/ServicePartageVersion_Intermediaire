@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Erreur {{ code }}{% endblock %}
+{% block content %}<div class="panel emptyview"><div class="errorcode">{{ code }}</div><h1>{{ message }}</h1><p class="muted">Cette opération n'a pas été effectuée.</p><a href="{{ url_for('index') }}" class="btn btn-primary">Retour à l'accueil</a></div>{% endblock %}

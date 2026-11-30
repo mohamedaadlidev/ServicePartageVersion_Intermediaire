@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Inscription{% endblock %}
+{% block content %}<div class="auth-layout"><div class="panel auth-panel"><span class="eyebrow">Créer un compte de démonstration</span><h1>Inscription</h1>
+<p class="muted">Un certificat X.509 et une clé privée chiffrée seront générés pour cet utilisateur fictif.</p>
+<form method="post" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Identifiant (3 à 32 lettres, chiffres ou _)<input required minlength="3" maxlength="32" name="username" autocomplete="username" placeholder="alice"></label>
+<label>Mot de passe de test<input required type="password" name="password" autocomplete="new-password" minlength="{{ 10 if mode=='secure' else 4 }}" placeholder="Mot de passe fictif"></label>
+<button class="btn btn-primary" type="submit">Créer le compte et le certificat</button></form>
+<p class="small muted">Déjà inscrit ? <a href="{{ url_for('login') }}">Se connecter</a></p></div>
+<aside class="info-block"><h3>Identité cryptographique</h3><p>Chaque compte possède une paire de clés RSA-3072 et un certificat signé par l'autorité locale. La clé privée reste chiffrée avec le mot de passe du compte.</p><p><strong>Attention :</strong> utilise uniquement un compte et un mot de passe inventés pour le DS.</p></aside></div>{% endblock %}

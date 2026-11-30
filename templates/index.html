@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div><span class="eyebrow">Application pédagogique · 100 % locale</span>
+    <h1>Partage de fichiers,<br><span class="accent">sécurité démontrée.</span></h1>
+    <p>ServicePartage réunit authentification, chiffrement AES-256-GCM, empreintes SHA-256, signatures numériques et certificats X.509. Compare les vulnérabilités avec leurs correctifs dans deux environnements distincts.</p>
+    <div class="actions"><a class="btn btn-primary" href="{{ url_for('files') if me else url_for('register') }}">{{ 'Ouvrir mes fichiers' if me else 'Créer un compte de test' }}</a>
+      <a href="{{ url_for('monitor') }}" class="btn btn-outline">Afficher la surveillance</a></div>
+  </div>
+  <div class="hero-card"><div class="shield">◆</div><div class="hero-card-title">Protection des documents</div>
+    <div class="checkline"><span>✓</span> Chiffrement AES-GCM</div>
+    <div class="checkline"><span>✓</span> Hachage SHA-256</div>
+    <div class="checkline"><span>✓</span> Signature RSA-PSS</div>
+    <div class="checkline"><span>✓</span> Certificats X.509</div>
+    <div class="checkline"><span>✓</span> Partage et traçabilité</div>
+  </div>
+</section>
+<section class="stat-row"><div><strong>{{ stats.users }}</strong><span>Comptes fictifs</span></div><div><strong>{{ stats.documents }}</strong><span>Documents chiffrés</span></div>
+  <div><strong>{{ 'Vulnérable' if mode=='vulnerable' else 'Sécurisé' }}</strong><span>Mode actuel</span></div></section>
+<section class="section"><div class="section-heading"><h2>Six fonctionnalités fondamentales</h2><p>Toutes présentes dans la version intermédiaire et finale.</p></div>
+  <div class="feature-grid">
+    {% for icon,title,desc in [('01','Authentification','Inscription, connexion et protection des mots de passe.'),('02','Gestion des fichiers','Dépôt, liste, téléchargement, partage et révocation.'),('03','Chiffrement AES-GCM','Documents chiffrés sur disque avec une clé de 256 bits.'),('04','Hachage SHA-256','Empreinte vérifiée à chaque téléchargement.'),('05','Signature numérique','Signature RSA-PSS pour vérifier le document et son origine.'),('06','Certificats X.509','Autorité locale, certificats utilisateurs et vérification.')] %}
+    <div class="feature"><div class="feature-index">{{ icon }}</div><h3>{{ title }}</h3><p>{{ desc }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

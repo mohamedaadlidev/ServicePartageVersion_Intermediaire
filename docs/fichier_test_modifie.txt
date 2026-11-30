@@ -1,0 +1,5 @@
+Contrat fictif de démonstration
+Émetteur : Alice
+Destinataire : Bob
+Objet : partage sécurisé de documents dans ServicePartage.
+Ligne de référence : montant fictif 900 unités.

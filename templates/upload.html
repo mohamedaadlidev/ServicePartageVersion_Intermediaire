@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Dépôt sécurisé{% endblock %}
+{% block content %}<div class="pagehead"><div><span class="eyebrow">Nouveau document</span><h1>Déposer et signer</h1><p class="muted">Le document est chiffré en mémoire avant d'être enregistré.</p></div></div>
+<div class="two-col"><div class="panel"><form method="post" enctype="multipart/form-data" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Fichier à déposer (maximum 8 Mo)<input required type="file" name="file"></label>
+<label>Mot de passe de signature<input required type="password" name="signature_password" autocomplete="off" placeholder="Mot de passe de ce compte"></label>
+<button class="btn btn-primary" type="submit">Chiffrer, signer et déposer</button></form></div>
+<aside class="info-block"><h3>Traitement à l'envoi</h3><ol><li>Empreinte SHA-256 du contenu.</li><li>Signature RSA-PSS avec ta clé privée.</li><li>Chiffrement AES-256-GCM, nonce aléatoire.</li><li>Protection de la clé AES, stockage du fichier .enc.</li></ol>
+{% if mode=='secure' %}<p class="small muted">Types autorisés : TXT, CSV, PDF, PNG, JPG, DOCX, XLSX, PPTX.</p>{% else %}<p class="small muted">La version vulnérable n'applique pas la liste blanche de types de fichiers : défaut volontaire.</p>{% endif %}</aside></div>{% endblock %}

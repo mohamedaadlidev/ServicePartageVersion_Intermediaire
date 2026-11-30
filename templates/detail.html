@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}{{ doc['name'] }}{% endblock %}
+{% block content %}
+<div class="pagehead"><div><a href="{{ url_for('files') }}" class="backlink">← Mes fichiers</a><span class="eyebrow">Document {{ doc['id'][:12] }}…</span>
+<h1>{% if mode=='vulnerable' %}{{ doc['name']|safe }}{% else %}{{ doc['name'] }}{% endif %}</h1><p class="muted">Propriétaire : <strong>{{ doc['owner_name'] }}</strong> · {{ doc['size'] }} octets</p></div>
+<div class="actions"><a class="btn btn-primary" href="{{ url_for('download', file_id=doc['id']) }}">↓ Télécharger (vérifié)</a><a class="btn btn-outline" href="{{ url_for('verify', file_id=doc['id']) }}">Vérifier un fichier</a></div></div>
+<div class="two-col"><div class="panel"><h2>Informations cryptographiques</h2><div class="metadata"><div><span>Chiffrement</span><strong>AES-256-GCM</strong></div><div><span>Intégrité</span><strong>SHA-256</strong></div><div><span>Signature</span><strong>RSA-PSS / SHA-256</strong></div><div><span>Certificat</span><strong>X.509 · AC locale</strong></div><div class="digest"><span>Empreinte SHA-256</span><code>{{ doc['sha256'] }}</code></div></div>
+<div class="tip">À chaque téléchargement, l'application déchiffre, vérifie SHA-256, le certificat et la signature. Toute anomalie bloque le téléchargement.</div></div>
+<div class="panel"><h2>Partages (lecture seule)</h2>
+{% if is_owner %}<form method="post" action="{{ url_for('share', file_id=doc['id']) }}" class="form compact">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Destinataire<input name="recipient" required placeholder="bob"></label>
+<label>Message de partage (optionnel)<textarea name="note" rows="2" maxlength="300" placeholder="Une courte note pour Bob"></textarea></label>
+<button class="btn btn-primary">Partager le fichier</button></form>{% endif %}
+{% for s in shares %}<div class="shareline"><div><strong>{{ s['username'] }}</strong><span class="tiny">{{ 'Accès autorisé' if s['active'] else 'Accès révoqué' }}</span>
+{% if s['note'] %}<p class="note">{% if mode=='vulnerable' %}{{ s['note']|safe }}{% else %}{{ s['note'] }}{% endif %}</p>{% endif %}</div>
+{% if is_owner and s['active'] %}<form method="post" action="{{ url_for('revoke',file_id=doc['id'],recipient_id=s['user_id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-small btn-outline">Révoquer</button></form>{% endif %}</div>
+{% else %}<p class="muted">Aucun partage pour le moment.</p>{% endfor %}</div></div>
+{% endblock %}
